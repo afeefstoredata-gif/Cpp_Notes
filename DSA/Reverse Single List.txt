@@ -1,0 +1,197 @@
+Q- Write s program to Reverse Single List.
+1|x -> 2|y -> 3|z -> 4|10
+
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Node {
+public:
+    int data;
+    string label;
+    Node *next;
+
+    Node(int new_data, string new_label) {
+        data = new_data;
+        label = new_label;
+        next = nullptr;
+    }
+};
+
+void printList(Node *node) {
+    while (node != nullptr) {
+        cout << node->data << "|" << node->label;
+        if (node->next)
+            cout << " -> ";
+        node = node->next;
+    }
+}
+
+int main() {
+    // Create linked list:
+    // 1|x -> 2|y -> 3|z -> 4|10
+    Node *head = new Node(1, "x");
+    head->next = new Node(2, "y");
+    head->next->next = new Node(3, "z");
+    head->next->next->next = new Node(4, "10");
+
+    printList(head);
+
+    return 0;
+}
+
+
+========================================================
+
+1- *CURRRENT(C)
+2- *NEXT(N)
+3- *Previous(P)
+
+P=10
+
+1|x -> 2|y -> 3|z -> 4|10
+1|10 -> 2|P -> 3|P -> 4|P
+
+
+
+Code:
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Node {
+public:
+    int data;
+    string label;
+    Node *next;
+
+    Node(int new_data, string new_label) {
+        data = new_data;
+        label = new_label;
+        next = nullptr;
+    }
+};
+
+void printList(Node *node) {
+    while (node != nullptr) {
+        cout << node->data << "|" << node->label;
+        if (node->next)
+            cout << " -> ";
+        node = node->next;
+    }
+}
+
+int main() {
+    // P value as string
+    string P = "10";
+
+    // Create linked list:
+    // 1|x -> 2|y -> 3|z -> 4|10
+    Node *head = new Node(1, "x");
+    head->next = new Node(2, "y");
+    head->next->next = new Node(3, "z");
+    head->next->next->next = new Node(4, "10");
+
+    // Change labels according to the rule:
+    // first node label = P (10)
+    // all other node labels = "P"
+    Node *curr = head;
+    if (curr != nullptr) {
+        curr->label = P;  // First node label = "10"
+        curr = curr->next;
+    }
+
+    while (curr != nullptr) {
+        curr->label = "P";  // All other nodes label = "P"
+        curr = curr->next;
+    }
+
+    printList(head);
+
+    return 0;
+}
+========================================================
+Q-
+
+Node *Preview=Null;
+Node *Next=Null;
+Node *Current=head;
+while(Current != Null)
+{
+Next = Current -> Next ;
+Current -> Next = Preview;
+Preview = Current;
+Current = Next;
+}
+
+make a function and call
+
+=====
+Code:
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Node {
+public:
+    int data;
+    string label;
+    Node *next;
+
+    Node(int new_data, string new_label) {
+        data = new_data;
+        label = new_label;
+        next = nullptr;
+    }
+};
+
+Node* reverseList(Node* head) {
+    Node *Previous = nullptr;
+    Node *Current = head;
+    Node *Next = nullptr;
+
+    while (Current != nullptr) {
+        Next = Current->next;       // Store next node
+        Current->next = Previous;   // Reverse current node's next pointer
+        Previous = Current;         // Move Previous up
+        Current = Next;             // Move Current up
+    }
+    return Previous; // New head of reversed list
+}
+
+void printList(Node *node) {
+    while (node != nullptr) {
+        cout << node->data << "|" << node->label;
+        if (node->next)
+            cout << " -> ";
+        node = node->next;
+    }
+    cout << "\n";
+}
+
+int main() {
+    // Create linked list
+    Node *head = new Node(1, "x");
+    head->next = new Node(2, "y");
+    head->next->next = new Node(3, "z");
+    head->next->next->next = new Node(4, "10");
+
+    cout << "Original list:\n";
+    printList(head);
+
+    head = reverseList(head);
+
+    cout << "Reversed list:\n";
+    printList(head);
+
+    return 0;
+}
+
+
+
+========================================================

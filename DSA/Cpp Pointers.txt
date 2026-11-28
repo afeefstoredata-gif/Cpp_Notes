@@ -1,0 +1,113 @@
+// Online C++ compiler to run C++ program online
+#include <iostream>
+using namespace std;
+/*
+void cube(int &x){// Pass by reference
+    x= x*x*x;
+}
+
+int main() {
+    int a=10;
+    cube(a);
+    cout<<a;// Output: 1000
+    return 0;
+}
+*/
+//we are passing arguments by reference
+/*
+void swap(int &m, int &n){
+    int temp = m;
+    m= n;
+    n= temp;
+}
+int main() {
+    int a=10;
+    int b=20;
+    cout<<"--Before--"<<endl;
+    cout<<"a: "<<a<<endl;
+    cout<<"b: "<<b<<endl;
+    cout<<"--After--"<<endl;
+    swap(a,b);
+    cout<<"a: "<<a<<endl;
+    cout<<"b: "<<b<<endl;
+    return 0;
+}
+*/
+//---------------------------------------------------
+//Pass-by-Reference
+/*
+int *swap(int &m,int &n){   //Pass-by-Reference
+    int temp = m;
+    m= n;
+    n= temp;
+    return &m;
+}
+
+int main() {
+    int a=10;
+    int b=50;
+    swap(a,b);
+    cout<<a<<endl<<b;
+    
+    return 0;
+}
+*/
+//---------------------------------------------------
+/*
+//Get Min & Max by function
+int* minptr(int &m,int &n){//Pass-by-Reference 
+    if(m < n){
+        //Returning Pointers
+        return (&m);// address of m
+    }
+    else{
+        return (&n);// address of m
+    }
+}
+int* maxptr(int &m,int &n){
+    if(m > n){
+        return (&m);
+    }
+    else{
+        return (&n);
+    }
+}
+int main() {
+    int a=10;
+    int b=20;
+    //Pointer Variables
+    int *min;
+    int *max;
+    min = minptr(a,b);
+    max = maxptr(a,b);
+    cout<<"Minimum No: "<<*min<<endl;
+    cout<<"Maximun No: "<<*max;
+    
+    return 0;
+}
+*/
+//---------------------------------------------------
+/*
+int addptr(int &a,int &b){
+    int add= a+b;
+    return add;
+}
+int subptr(int &a,int &b){
+    int sub= a-b;
+    return sub;
+}
+
+int main() {
+    int n=10;
+    int m=20;
+    
+    int addition = addptr(n, m);
+    int subtraction = subptr(n, m);
+    cout<<"Sum: "<<addition<<endl;
+    cout<<"Sub: "<<subtraction;
+    
+    return 0;
+}
+*/
+
+
