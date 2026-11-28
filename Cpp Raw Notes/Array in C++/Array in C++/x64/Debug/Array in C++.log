@@ -1,0 +1,9 @@
+﻿  Array in C++.cpp
+C:\Users\Afeef\Desktop\Array in C++\Array in C++.cpp(10,12): error C2131: expression did not evaluate to a constant
+  C:\Users\Afeef\Desktop\Array in C++\Array in C++.cpp(10,12):
+  failure was caused by a read of a variable outside its lifetime
+  C:\Users\Afeef\Desktop\Array in C++\Array in C++.cpp(10,12):
+  see usage of 'n'
+  
+C:\Users\Afeef\Desktop\Array in C++\Array in C++.cpp(13,7): warning C4552: '>>': result of expression not used
+C:\Users\Afeef\Desktop\Array in C++\Array in C++.cpp(17,20): warning C4552: '<<': result of expression not used
